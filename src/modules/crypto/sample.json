@@ -1,0 +1,1315 @@
+{
+ "meta": {
+  "title": "Crypto Atlas",
+  "org": "Example Organisation",
+  "preparedBy": "Security Architecture",
+  "updated": "2026-11-26",
+  "revision": 1,
+  "note": "Illustrative example metadata, as the web atlas opens with."
+ },
+ "version": 1,
+ "items": [
+  {
+   "id": "OWN-0001",
+   "type": "owner",
+   "name": "Platform engineering",
+   "fields": {
+    "email": "platform@example.org",
+    "team": "Infrastructure"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "OWN-0002",
+   "type": "owner",
+   "name": "Security operations",
+   "fields": {
+    "email": "security@example.org",
+    "team": "Security"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CA-0001",
+   "type": "ca",
+   "name": "DigiCert Global G2",
+   "fields": {
+    "visibility": "Public",
+    "level": "Intermediate",
+    "algorithm": "RSA"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CA-0002",
+   "type": "ca",
+   "name": "Internal Root CA",
+   "fields": {
+    "visibility": "Private",
+    "level": "Root",
+    "algorithm": "RSA"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CA-0003",
+   "type": "ca",
+   "name": "Let’s Encrypt E6",
+   "fields": {
+    "visibility": "Public",
+    "level": "Intermediate",
+    "algorithm": "ECDSA"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "STORE-0001",
+   "type": "store",
+   "name": "Production HSM",
+   "fields": {
+    "storage": "HSM",
+    "location": "Primary datacentre"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "STORE-0002",
+   "type": "store",
+   "name": "Application vault",
+   "fields": {
+    "storage": "Vault",
+    "location": "EU region"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SYS-0001",
+   "type": "system",
+   "name": "Public API",
+   "fields": {
+    "environment": "Production",
+    "sensitivity": "Critical",
+    "retentionYears": "10"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SYS-0002",
+   "type": "system",
+   "name": "Payments gateway",
+   "fields": {
+    "environment": "Production",
+    "sensitivity": "Critical",
+    "retentionYears": "10"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SYS-0003",
+   "type": "system",
+   "name": "Internal services",
+   "fields": {
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SYS-0004",
+   "type": "system",
+   "name": "Customer portal",
+   "fields": {
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SYS-0005",
+   "type": "system",
+   "name": "Legacy integration",
+   "fields": {
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SYS-0006",
+   "type": "system",
+   "name": "Data warehouse",
+   "fields": {
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0001",
+   "type": "key",
+   "name": "api.example.org / TLS key",
+   "fields": {
+    "algorithm": "ECDSA",
+    "size": "256",
+    "purpose": "TLS",
+    "storage": "HSM",
+    "rotationDays": "90",
+    "lastRotated": "2026-06-29",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0001",
+   "type": "certificate",
+   "name": "api.example.org",
+   "fields": {
+    "subject": "CN=api.example.org",
+    "sans": "api.example.org",
+    "issuer": "Let’s Encrypt E6",
+    "serial": "04:8A:2C:10:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2026-11-18",
+    "algorithm": "ECDSA",
+    "size": "256",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0002",
+   "type": "key",
+   "name": "*.services.internal / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "2048",
+    "purpose": "TLS",
+    "storage": "Vault",
+    "rotationDays": "90",
+    "lastRotated": "2026-06-29",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0002",
+   "type": "certificate",
+   "name": "*.services.internal",
+   "fields": {
+    "subject": "CN=*.services.internal",
+    "sans": "*.services.internal",
+    "issuer": "Internal Root CA",
+    "serial": "04:8A:2C:11:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2026-12-08",
+    "algorithm": "RSA",
+    "size": "2048",
+    "signature": "SHA-256",
+    "wildcard": "Yes",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0003",
+   "type": "key",
+   "name": "payments.example.org / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "2048",
+    "purpose": "TLS",
+    "storage": "HSM",
+    "rotationDays": "90",
+    "lastRotated": "2026-06-29",
+    "sensitivity": "Critical",
+    "retentionYears": "10"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0003",
+   "type": "certificate",
+   "name": "payments.example.org",
+   "fields": {
+    "subject": "CN=payments.example.org",
+    "sans": "payments.example.org",
+    "issuer": "DigiCert Global G2",
+    "serial": "04:8A:2C:12:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2026-12-20",
+    "algorithm": "RSA",
+    "size": "2048",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "Critical",
+    "retentionYears": "10"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0004",
+   "type": "key",
+   "name": "legacy.internal / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "1024",
+    "purpose": "TLS",
+    "storage": "File",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0004",
+   "type": "certificate",
+   "name": "legacy.internal",
+   "fields": {
+    "subject": "CN=legacy.internal",
+    "sans": "legacy.internal",
+    "issuer": "Let’s Encrypt E6",
+    "serial": "04:8A:2C:13:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2026-11-24",
+    "algorithm": "RSA",
+    "size": "1024",
+    "signature": "SHA-1",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0005",
+   "type": "key",
+   "name": "portal.example.org / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "2048",
+    "purpose": "TLS",
+    "storage": "HSM",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0005",
+   "type": "certificate",
+   "name": "portal.example.org",
+   "fields": {
+    "subject": "CN=portal.example.org",
+    "sans": "portal.example.org",
+    "issuer": "Internal Root CA",
+    "serial": "04:8A:2C:14:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2027-01-03",
+    "algorithm": "RSA",
+    "size": "2048",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0006",
+   "type": "key",
+   "name": "gateway.example.org / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "2048",
+    "purpose": "TLS",
+    "storage": "Vault",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0006",
+   "type": "certificate",
+   "name": "gateway.example.org",
+   "fields": {
+    "subject": "CN=gateway.example.org",
+    "sans": "gateway.example.org",
+    "issuer": "DigiCert Global G2",
+    "serial": "04:8A:2C:15:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2027-01-23",
+    "algorithm": "RSA",
+    "size": "2048",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0007",
+   "type": "key",
+   "name": "auth.services.internal / TLS key",
+   "fields": {
+    "algorithm": "ECDSA",
+    "size": "256",
+    "purpose": "TLS",
+    "storage": "HSM",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0007",
+   "type": "certificate",
+   "name": "auth.services.internal",
+   "fields": {
+    "subject": "CN=auth.services.internal",
+    "sans": "auth.services.internal",
+    "issuer": "Let’s Encrypt E6",
+    "serial": "04:8A:2C:16:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2027-02-06",
+    "algorithm": "ECDSA",
+    "size": "256",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0008",
+   "type": "key",
+   "name": "data.internal / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "2048",
+    "purpose": "TLS",
+    "storage": "Unknown",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0008",
+   "type": "certificate",
+   "name": "data.internal",
+   "fields": {
+    "subject": "CN=data.internal",
+    "sans": "data.internal",
+    "issuer": "Internal Root CA",
+    "serial": "04:8A:2C:17:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2027-02-23",
+    "algorithm": "RSA",
+    "size": "2048",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0009",
+   "type": "key",
+   "name": "staging.example.org / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "2048",
+    "purpose": "TLS",
+    "storage": "HSM",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0009",
+   "type": "certificate",
+   "name": "staging.example.org",
+   "fields": {
+    "subject": "CN=staging.example.org",
+    "sans": "staging.example.org",
+    "issuer": "DigiCert Global G2",
+    "serial": "04:8A:2C:18:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2027-05-25",
+    "algorithm": "RSA",
+    "size": "2048",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Staging",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0010",
+   "type": "key",
+   "name": "edge.example.org / TLS key",
+   "fields": {
+    "algorithm": "ECDSA",
+    "size": "256",
+    "purpose": "TLS",
+    "storage": "Vault",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0010",
+   "type": "certificate",
+   "name": "edge.example.org",
+   "fields": {
+    "subject": "CN=edge.example.org",
+    "sans": "edge.example.org",
+    "issuer": "Let’s Encrypt E6",
+    "serial": "04:8A:2C:19:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2027-06-24",
+    "algorithm": "ECDSA",
+    "size": "256",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0011",
+   "type": "key",
+   "name": "metrics.internal / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "2048",
+    "purpose": "TLS",
+    "storage": "HSM",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0011",
+   "type": "certificate",
+   "name": "metrics.internal",
+   "fields": {
+    "subject": "CN=metrics.internal",
+    "sans": "metrics.internal",
+    "issuer": "Internal Root CA",
+    "serial": "04:8A:2C:20:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2027-09-22",
+    "algorithm": "RSA",
+    "size": "2048",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "KEY-0012",
+   "type": "key",
+   "name": "backup.internal / TLS key",
+   "fields": {
+    "algorithm": "RSA",
+    "size": "2048",
+    "purpose": "TLS",
+    "storage": "Vault",
+    "rotationDays": "90",
+    "lastRotated": "2026-10-27",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "CERT-0012",
+   "type": "certificate",
+   "name": "backup.internal",
+   "fields": {
+    "subject": "CN=backup.internal",
+    "sans": "backup.internal",
+    "issuer": "DigiCert Global G2",
+    "serial": "04:8A:2C:21:F1",
+    "notBefore": "2026-08-28",
+    "notAfter": "2027-11-01",
+    "algorithm": "RSA",
+    "size": "2048",
+    "signature": "SHA-256",
+    "wildcard": "No",
+    "environment": "Production",
+    "sensitivity": "High",
+    "retentionYears": "5"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SEC-0001",
+   "type": "secret",
+   "name": "Payment provider credential",
+   "fields": {
+    "secretType": "API key",
+    "consumingSystem": "Public API",
+    "rotationDays": "60",
+    "lastRotated": "2026-08-18"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SEC-0002",
+   "type": "secret",
+   "name": "Analytics service token",
+   "fields": {
+    "secretType": "Token",
+    "consumingSystem": "Payments gateway",
+    "rotationDays": "60",
+    "lastRotated": "2026-08-18"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SEC-0003",
+   "type": "secret",
+   "name": "Database access credential",
+   "fields": {
+    "secretType": "Token",
+    "consumingSystem": "Internal services",
+    "rotationDays": "60",
+    "lastRotated": "2026-11-06"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "SEC-0004",
+   "type": "secret",
+   "name": "Deployment token",
+   "fields": {
+    "secretType": "Token",
+    "consumingSystem": "Customer portal",
+    "rotationDays": "60",
+    "lastRotated": "2026-11-06"
+   },
+   "externalRefs": ""
+  },
+  {
+   "id": "EP-0001",
+   "type": "endpoint",
+   "name": "legacy.internal:443",
+   "fields": {
+    "host": "legacy.internal",
+    "port": "443",
+    "tls": "TLS 1.0, TLS 1.2",
+    "ciphers": "TLS_RSA_WITH_3DES_EDE_CBC_SHA"
+   },
+   "externalRefs": ""
+  }
+ ],
+ "relationships": [
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000001",
+   "source": "CA-0003",
+   "target": "CERT-0001",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000002",
+   "source": "KEY-0001",
+   "target": "CERT-0001",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000003",
+   "source": "SYS-0001",
+   "target": "CERT-0001",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000004",
+   "source": "STORE-0001",
+   "target": "KEY-0001",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000005",
+   "source": "OWN-0002",
+   "target": "CERT-0001",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000006",
+   "source": "OWN-0002",
+   "target": "KEY-0001",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000007",
+   "source": "CA-0002",
+   "target": "CERT-0002",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000008",
+   "source": "KEY-0002",
+   "target": "CERT-0002",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000009",
+   "source": "SYS-0002",
+   "target": "CERT-0002",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000010",
+   "source": "STORE-0002",
+   "target": "KEY-0002",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000011",
+   "source": "OWN-0001",
+   "target": "CERT-0002",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000012",
+   "source": "OWN-0002",
+   "target": "KEY-0002",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000013",
+   "source": "SYS-0001",
+   "target": "CERT-0002",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000014",
+   "source": "SYS-0005",
+   "target": "KEY-0002",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000015",
+   "source": "CA-0001",
+   "target": "CERT-0003",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000016",
+   "source": "KEY-0003",
+   "target": "CERT-0003",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000017",
+   "source": "SYS-0003",
+   "target": "CERT-0003",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000018",
+   "source": "STORE-0001",
+   "target": "KEY-0003",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000019",
+   "source": "OWN-0002",
+   "target": "CERT-0003",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000020",
+   "source": "OWN-0002",
+   "target": "KEY-0003",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000021",
+   "source": "CA-0003",
+   "target": "CERT-0004",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000022",
+   "source": "KEY-0004",
+   "target": "CERT-0004",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000023",
+   "source": "SYS-0004",
+   "target": "CERT-0004",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000024",
+   "source": "STORE-0002",
+   "target": "KEY-0004",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000025",
+   "source": "CA-0002",
+   "target": "CERT-0005",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000026",
+   "source": "KEY-0005",
+   "target": "CERT-0005",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000027",
+   "source": "SYS-0005",
+   "target": "CERT-0005",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000028",
+   "source": "STORE-0001",
+   "target": "KEY-0005",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000029",
+   "source": "OWN-0002",
+   "target": "CERT-0005",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000030",
+   "source": "OWN-0002",
+   "target": "KEY-0005",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000031",
+   "source": "CA-0001",
+   "target": "CERT-0006",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000032",
+   "source": "KEY-0006",
+   "target": "CERT-0006",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000033",
+   "source": "SYS-0006",
+   "target": "CERT-0006",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000034",
+   "source": "STORE-0002",
+   "target": "KEY-0006",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000035",
+   "source": "OWN-0001",
+   "target": "CERT-0006",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000036",
+   "source": "OWN-0002",
+   "target": "KEY-0006",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000037",
+   "source": "CA-0003",
+   "target": "CERT-0007",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000038",
+   "source": "KEY-0007",
+   "target": "CERT-0007",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000039",
+   "source": "SYS-0001",
+   "target": "CERT-0007",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000040",
+   "source": "STORE-0001",
+   "target": "KEY-0007",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000041",
+   "source": "OWN-0002",
+   "target": "CERT-0007",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000042",
+   "source": "OWN-0002",
+   "target": "KEY-0007",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000043",
+   "source": "CA-0002",
+   "target": "CERT-0008",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000044",
+   "source": "KEY-0008",
+   "target": "CERT-0008",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000045",
+   "source": "SYS-0002",
+   "target": "CERT-0008",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000046",
+   "source": "STORE-0002",
+   "target": "KEY-0008",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000047",
+   "source": "CA-0001",
+   "target": "CERT-0009",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000048",
+   "source": "KEY-0009",
+   "target": "CERT-0009",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000049",
+   "source": "SYS-0003",
+   "target": "CERT-0009",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000050",
+   "source": "STORE-0001",
+   "target": "KEY-0009",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000051",
+   "source": "OWN-0002",
+   "target": "CERT-0009",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000052",
+   "source": "OWN-0002",
+   "target": "KEY-0009",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000053",
+   "source": "CA-0003",
+   "target": "CERT-0010",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000054",
+   "source": "KEY-0010",
+   "target": "CERT-0010",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000055",
+   "source": "SYS-0004",
+   "target": "CERT-0010",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000056",
+   "source": "STORE-0002",
+   "target": "KEY-0010",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000057",
+   "source": "OWN-0001",
+   "target": "CERT-0010",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000058",
+   "source": "OWN-0002",
+   "target": "KEY-0010",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000059",
+   "source": "CA-0002",
+   "target": "CERT-0011",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000060",
+   "source": "KEY-0011",
+   "target": "CERT-0011",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000061",
+   "source": "SYS-0005",
+   "target": "CERT-0011",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000062",
+   "source": "STORE-0001",
+   "target": "KEY-0011",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000063",
+   "source": "OWN-0002",
+   "target": "CERT-0011",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000064",
+   "source": "OWN-0002",
+   "target": "KEY-0011",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000065",
+   "source": "CA-0001",
+   "target": "CERT-0012",
+   "type": "issues"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000066",
+   "source": "KEY-0012",
+   "target": "CERT-0012",
+   "type": "backs"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000067",
+   "source": "SYS-0006",
+   "target": "CERT-0012",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000068",
+   "source": "STORE-0002",
+   "target": "KEY-0012",
+   "type": "holds"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000069",
+   "source": "OWN-0001",
+   "target": "CERT-0012",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000070",
+   "source": "OWN-0002",
+   "target": "KEY-0012",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000071",
+   "source": "SYS-0001",
+   "target": "SEC-0001",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000072",
+   "source": "OWN-0002",
+   "target": "SEC-0001",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000073",
+   "source": "SYS-0002",
+   "target": "SEC-0002",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000074",
+   "source": "SYS-0003",
+   "target": "SEC-0003",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000075",
+   "source": "OWN-0002",
+   "target": "SEC-0003",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000076",
+   "source": "SYS-0004",
+   "target": "SEC-0004",
+   "type": "uses"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000077",
+   "source": "OWN-0002",
+   "target": "SEC-0004",
+   "type": "owns"
+  },
+  {
+   "id": "REL-00000000-0000-4000-8000-000000000078",
+   "source": "SYS-0005",
+   "target": "EP-0001",
+   "type": "uses"
+  }
+ ],
+ "options": {
+  "email": [
+   "platform@example.org",
+   "security@example.org"
+  ],
+  "team": [
+   "Infrastructure",
+   "Security"
+  ],
+  "visibility": [
+   "Public",
+   "Private"
+  ],
+  "level": [
+   "Intermediate",
+   "Root"
+  ],
+  "algorithm": [
+   "RSA",
+   "ECDSA"
+  ],
+  "storage": [
+   "HSM",
+   "Vault",
+   "File",
+   "Unknown"
+  ],
+  "location": [
+   "Primary datacentre",
+   "EU region"
+  ],
+  "environment": [
+   "Production",
+   "Staging"
+  ],
+  "sensitivity": [
+   "Critical",
+   "High"
+  ],
+  "retentionYears": [
+   "10",
+   "5"
+  ],
+  "size": [
+   "256",
+   "2048",
+   "1024"
+  ],
+  "purpose": [
+   "TLS"
+  ],
+  "rotationDays": [
+   "90",
+   "60"
+  ],
+  "lastRotated": [
+   "2026-06-29",
+   "2026-10-27",
+   "2026-08-18",
+   "2026-11-06"
+  ],
+  "subject": [
+   "CN=api.example.org",
+   "CN=*.services.internal",
+   "CN=payments.example.org",
+   "CN=legacy.internal",
+   "CN=portal.example.org",
+   "CN=gateway.example.org",
+   "CN=auth.services.internal",
+   "CN=data.internal",
+   "CN=staging.example.org",
+   "CN=edge.example.org",
+   "CN=metrics.internal",
+   "CN=backup.internal"
+  ],
+  "sans": [
+   "api.example.org",
+   "*.services.internal",
+   "payments.example.org",
+   "legacy.internal",
+   "portal.example.org",
+   "gateway.example.org",
+   "auth.services.internal",
+   "data.internal",
+   "staging.example.org",
+   "edge.example.org",
+   "metrics.internal",
+   "backup.internal"
+  ],
+  "issuer": [
+   "Let’s Encrypt E6",
+   "Internal Root CA",
+   "DigiCert Global G2"
+  ],
+  "serial": [
+   "04:8A:2C:10:F1",
+   "04:8A:2C:11:F1",
+   "04:8A:2C:12:F1",
+   "04:8A:2C:13:F1",
+   "04:8A:2C:14:F1",
+   "04:8A:2C:15:F1",
+   "04:8A:2C:16:F1",
+   "04:8A:2C:17:F1",
+   "04:8A:2C:18:F1",
+   "04:8A:2C:19:F1",
+   "04:8A:2C:20:F1",
+   "04:8A:2C:21:F1"
+  ],
+  "notBefore": [
+   "2026-08-28"
+  ],
+  "notAfter": [
+   "2026-11-18",
+   "2026-12-08",
+   "2026-12-20",
+   "2026-11-24",
+   "2027-01-03",
+   "2027-01-23",
+   "2027-02-06",
+   "2027-02-23",
+   "2027-05-25",
+   "2027-06-24",
+   "2027-09-22",
+   "2027-11-01"
+  ],
+  "signature": [
+   "SHA-256",
+   "SHA-1"
+  ],
+  "wildcard": [
+   "No",
+   "Yes"
+  ],
+  "secretType": [
+   "API key",
+   "Token"
+  ],
+  "consumingSystem": [
+   "Public API",
+   "Payments gateway",
+   "Internal services",
+   "Customer portal"
+  ],
+  "host": [
+   "legacy.internal"
+  ],
+  "port": [
+   "443"
+  ],
+  "tls": [
+   "TLS 1.0, TLS 1.2"
+  ],
+  "ciphers": [
+   "TLS_RSA_WITH_3DES_EDE_CBC_SHA"
+  ]
+ },
+ "counters": {
+  "OWN": 2,
+  "CA": 3,
+  "STORE": 2,
+  "SYS": 6,
+  "KEY": 12,
+  "CERT": 12,
+  "SEC": 4,
+  "EP": 1
+ },
+ "rules": {
+  "rsaMinimum": 2048,
+  "deprecated": [
+   "SHA-1",
+   "MD5",
+   "3DES",
+   "RC4",
+   "TLS 1.0",
+   "TLS 1.1"
+  ],
+  "quantum": [
+   "RSA",
+   "ECDSA",
+   "ECDH",
+   "Ed25519",
+   "Ed448",
+   "DSA",
+   "DH"
+  ]
+ },
+ "example": true,
+ "updatedAt": "2026-11-26T12:00:00.000Z",
+ "acceptances": []
+}
