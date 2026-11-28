@@ -3,7 +3,7 @@
 // up front. Systems and owners are shared with the other atlases through the spine.
 import { createCryptoAtlas } from './engine';
 import './atlas.generated.css';
-import { AskSheet } from './Ask';
+import { AskSheet } from './AskSheet';
 import { Dossier } from './Dossier';
 import { AcceptForm, RecordForm } from './Forms';
 import { MapSheet } from './Graph';
