@@ -2,6 +2,7 @@
 // relationship, drawn as the atlas family draws its maps. Records stand in columns
 // from owners to endpoints; each line is a relationship. Drag a record to move it,
 // zoom and fit from the bar, and pick a record to light up what it touches.
+import { FitText } from '../kit/FitText';
 import { Fragment, useEffect, useRef } from 'react';
 import { Glyph } from './icons';
 import { Btn, Page, SHEET_NO, useAA, type Any } from './ui';
@@ -71,8 +72,8 @@ export function GraphSVG() {
     <svg xmlns="http://www.w3.org/2000/svg" id="cgsvg" className={'cgraph' + (sel ? ' focus' : '')} viewBox={`0 0 ${L.W} ${L.H}`} width={L.W * z} height={L.H * z}
       style={print ? { maxWidth: '100%', height: 'auto' } : undefined} onPointerMove={move} onPointerUp={up} onClick={() => { if (!print && st.sel) select(null); }}>
       <rect className="bg" x={0} y={0} width={L.W} height={L.H} />
-      <text className="figcap" x={P} y={22}>FIG. 1.1 · RELATIONSHIP GRAPH · {String(A.DB.meta.org || '').toUpperCase()} · {A.DB.items.length} RECORDS · {A.DB.relationships.length} RELATIONSHIPS · REV. {A.DB.meta.revision}</text>
-      <text className="figcap t" x={L.W - P} y={22} textAnchor="end">Owners to endpoints, left to right; each line is a relationship</text>
+      <FitText className="figcap" x={P} y={22} w={L.W - 2 * P} text={'FIG. 1.1 · RELATIONSHIP GRAPH · ' + String(A.DB.meta.org || '').toUpperCase() + ' · ' + A.DB.items.length + ' RECORDS · ' + A.DB.relationships.length + ' RELATIONSHIPS · REV. ' + A.DB.meta.revision} />
+      <FitText className="figcap t" x={P} y={38} w={L.W - 2 * P} text="Owners to endpoints, left to right; each line is a relationship" />
       {L.heads.map(h => <Fragment key={h.t}><text className="ghd" x={h.x} y={h.y + 12}>{A.configs[h.t].label.toUpperCase()} · {h.n}</text><line className="colrule" x1={h.x} y1={h.y + 17} x2={h.x + NW} y2={h.y + 17} /></Fragment>)}
       {rels.map((r: Any, k: number) => { const e = edgePath(L.at[r.source], L.at[r.target], k);
         return <g key={r.id} className={'cedge ' + REL_CLS[r.type] + (hot.has(r.id) ? ' hot' : '')}><path d={e.d} />{st.glabels || hot.has(r.id) ? <text className="elab" x={e.lx + 3} y={e.ly + 3}>{r.type}</text> : null}</g>; })}
@@ -84,12 +85,14 @@ export function GraphSVG() {
           {tone && tone !== 'healthy' ? <rect className={'tbar t-' + tone} x={p.x} y={p.y} width={4} height={NH} /> : null}
           <Glyph kind={i.type} x={p.x + 10} y={p.y + 12} s={18} />
           <text className="nid" x={p.x + 36} y={p.y + 17}>{i.id} · {SHORT[i.type]}</text>
-          <text className="nname" x={p.x + 36} y={p.y + 32}>{A.trunc(i.name, 24)}</text>
+          <FitText className="nname" x={p.x + 36} y={p.y + 32} w={NW - 44} text={i.name} />
           {urgent ? <text className="nflag" x={p.x + NW - 8} y={p.y + 17} textAnchor="end">!</text> : null}
         </g>; })}
       <g className="glegend" transform={`translate(${P} ${L.H - 40})`}>
-        {A.RELATION_TYPES.map((t: string, k: number) => <g key={t} className={'cedge ' + REL_CLS[t]} transform={`translate(${k * 150} 0)`}><path d="M0 6h28" /><text x={36} y={10}>{A.relationConstraints[t].source.map((s: string) => A.configs[s].singular.toLowerCase()).join(', ')} {t}</text></g>)}
-        <g transform="translate(780 0)"><rect className="tbar t-critical" x={0} y={0} width={4} height={12} /><text x={10} y={10}>critical</text><rect className="tbar t-warning" x={70} y={0} width={4} height={12} /><text x={80} y={10}>warning</text><text className="nflag" x={150} y={10}>!</text><text x={160} y={10}>needs attention now</text></g>
+        {(() => { let at = 0; // each entry as wide as its words, so a long one never runs into the next
+          const items = A.RELATION_TYPES.map((t: string) => { const label = A.relationConstraints[t].source.map((s: string) => A.configs[s].singular.toLowerCase()).join(', ') + ' ' + t, x = at; at += 36 + label.length * 6.6 + 24;
+            return <g key={t} className={'cedge ' + REL_CLS[t]} transform={`translate(${x} 0)`}><path d="M0 6h28" /><text x={36} y={10}>{label}</text></g>; });
+          return <>{items}<g transform={`translate(${Math.max(at, 780)} 0)`}><rect className="tbar t-critical" x={0} y={0} width={4} height={12} /><text x={10} y={10}>critical</text><rect className="tbar t-warning" x={70} y={0} width={4} height={12} /><text x={80} y={10}>warning</text><text className="nflag" x={150} y={10}>!</text><text x={160} y={10}>needs attention now</text></g></>; })()}
       </g>
     </svg>);
 }
@@ -97,6 +100,7 @@ export function GraphSVG() {
 export function MapSheet() {
   const { A, st, redraw, openForm, print } = useAA();
   // the first draw has no sheet to measure; fit again once it has
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- fits once, when the sheet first has a size
   useEffect(() => { if (st.gz == null) redraw(); }, []);
   const zoom = (f: number | null) => { st.gz = f == null ? fitZoom(A) : Math.max(0.3, Math.min(2, Math.round(zoomOf(A) * f * 100) / 100)); redraw(); };
   return (

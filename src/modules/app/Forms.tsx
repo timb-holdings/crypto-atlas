@@ -6,8 +6,8 @@ import { useAA, type Any } from './ui';
 export function Fld({ label, hint, wide, children }: { label: string; hint?: string; wide?: number | boolean; children: ReactNode }) {
   return <label className={'fl' + (wide === 4 || wide === true ? ' wide' : wide === 3 ? ' w3' : wide === 2 ? ' w2' : '')}><span>{label}{hint ? <> <em>{hint}</em></> : null}</span>{children}</label>;
 }
-export function Sel({ name, opts, val, className }: { name: string; opts: Any[]; val: Any; className?: string }) {
-  return <select name={name} className={className} defaultValue={val == null ? '' : String(val)}>{opts.map((o, i) => {
+export function Sel({ name, opts, val, className, label }: { name: string; opts: Any[]; val: Any; className?: string; label?: string }) {
+  return <select name={name} className={className} aria-label={label} defaultValue={val == null ? '' : String(val)}>{opts.map((o, i) => {
     const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o;
     return <option key={i} value={v}>{l === '' ? '(none)' : l}</option>;
   })}</select>;

@@ -1,6 +1,7 @@
 // Export: the printable report, CSVs and JSON (web/js/11-report.js), in React.
 // The report draws the same React sheets the app shows, to static markup, then
 // strips what is interactive, as the original's renderOff does.
+import { fitTexts } from '../kit/FitText';
 import { useRef, useState, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ATLAS_CSS } from './atlas.css.generated';
@@ -47,6 +48,7 @@ export function renderOff(ctx: Ctx, el: ReactElement): string {
   div.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
   div.querySelectorAll('[data-fail],[data-scen],#vfile,[data-trace],[data-vfile]').forEach(x => x.remove());
   const svg = div.querySelector('#sch'); if (svg) svg.setAttribute('id', 'rsch');
+  if (div.querySelector('text[data-fit]')) fitTexts(div, document.getElementById('view')?.parentElement || null); // measured where the atlas's styles apply
   return div.innerHTML;
 }
 

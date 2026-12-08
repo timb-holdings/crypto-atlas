@@ -24,6 +24,7 @@ function ItemForm({ kind, id, close }: { kind: string; id: string | null; close(
   const { A, st, changed, select } = useAA();
   const old = id ? A.item(id) : null;
   const [filled] = useState(() => !old && st.prefill && st.prefill.type === kind ? st.prefill : null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- clears the prefill once, when the form opens
   useEffect(() => { if (filled) st.prefill = null; }, []);
   const [name, setName] = useState<string>(old ? old.name : filled ? filled.name : '');
   const [fields, setFields] = useState<Record<string, string>>(() => old ? { ...old.fields } : filled ? { ...filled.fields } : {});

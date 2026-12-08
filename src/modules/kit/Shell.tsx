@@ -111,13 +111,16 @@ export function Shell({ cfg, client, base, rev, setClient, onSave, onRestore, on
   useEffect(() => {
     if (client === own.current && A) return;
     let ok = true; load(client, base, () => ok); return () => { ok = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- reloads only when the client changes; A, base and load follow from it
   }, [client]);
   useEffect(() => {
     if (!A) return;
     let ok = true; load(live.current, base, () => ok); return () => { ok = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- reloads only when the saved base or revision changes
   }, [base, rev]);
 
   const loadHistory = useCallback(() => { api().Revisions().then(r => setHistory((r || []).slice().sort((a, b) => b.rev - a.rev))).catch(() => setHistory([])); }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the history changes only with the revision
   useEffect(loadHistory, [rev]);
   useEffect(() => { if (flashMsg) { const t = setTimeout(() => setFlash(null), 6000); return () => clearTimeout(t); } }, [flashMsg]);
 
@@ -142,8 +145,36 @@ export function Shell({ cfg, client, base, rev, setClient, onSave, onRestore, on
       // a drawing that holds things to press is a group of controls, not a picture
       const sv = el.closest('svg'); if (sv && sv.getAttribute('role') === 'img') sv.setAttribute('role', 'group');
     });
-    r.querySelectorAll('#dossier h3').forEach(h => h.setAttribute('aria-level', '2'));
-    r.querySelectorAll('#dossier h4').forEach(h => h.setAttribute('aria-level', '3'));
+    const reachable = (el: Element) => { for (let a: Element | null = el; a && a.id !== 'view' && a.id !== 'dossier'; a = a.parentElement) if (a.matches('[data-kbd="1"], button, a[href], label, summary, [tabindex]:not([tabindex="-1"])')) return true; return false; };
+    // styled to look pressable is not enough: it, or something around it, must take the click
+    const onClickOf = (e: Element) => { const k = Object.keys(e).find(x => x.startsWith('__reactProps')); return !!(k && (e as Any)[k]?.onClick); };
+    const pressable = (el: Element) => {
+      if (el.matches('a.lnk')) return true;
+      for (let a: Element | null = el; a && a.id !== 'view' && a.id !== 'dossier'; a = a.parentElement) if (onClickOf(a)) return true;
+      return false;
+    };
+    // anything else the pointer can press (a link with no address, a sortable heading, a row, a
+    // chart mark) becomes a tab stop that Enter and Space press, checked once per element
+    r.querySelectorAll<Element>('#view *:not([data-kbd]), #dossier *:not([data-kbd])').forEach(el => {
+      if (getComputedStyle(el).cursor !== 'pointer' || el.matches('input, select, textarea, option') || reachable(el) || !pressable(el)) { el.setAttribute('data-kbd', '0'); return; }
+      el.setAttribute('data-kbd', '1'); el.setAttribute('tabindex', '0');
+      if (el.tagName !== 'TR' && el.tagName !== 'TD' && el.tagName !== 'TH' && !el.querySelector('h1, h2, h3, h4, h5, h6, table')) el.setAttribute('role', el.tagName === 'A' ? 'link' : 'button');
+      if (el instanceof SVGElement && !el.getAttribute('aria-label')) el.setAttribute('data-autoname', '');
+      const sv = el.closest('svg'); if (sv && sv.getAttribute('role') === 'img') sv.setAttribute('role', 'group');
+    });
+    // a drawn control is named by its text, which a fitted label may only fill in after the first paint
+    r.querySelectorAll<SVGElement>('svg [data-autoname]').forEach(el => {
+      const nm = (el.querySelector('title')?.textContent || el.textContent || '').replace(/\s+/g, ' ').trim() || (el.getAttribute('data-tip') || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      const v = (nm || 'Open').slice(0, 120); if (el.getAttribute('aria-label') !== v) el.setAttribute('aria-label', v);
+    });
+    // headings step down one level at a time, whatever tag a card or panel uses; the file panel's
+    // sit one level under the sheet's (its h3 reads as a level 2)
+    let lv = 1;
+    r.querySelectorAll<HTMLElement>(['#view', '#dossier'].map(w => [1, 2, 3, 4, 5, 6].map(i => w + ' h' + i).join(', ')).join(', ')).forEach(h => {
+      const tag = +h.tagName[1], n = h.closest('#dossier') ? Math.max(1, tag - 1) : tag, want = Math.min(n, lv + 1);
+      if (want !== tag) h.setAttribute('aria-level', String(want)); else h.removeAttribute('aria-level');
+      lv = want;
+    });
   });
 
   // tooltips, as the original: whatever carries data-tip under the pointer or the focus
@@ -170,6 +201,7 @@ export function Shell({ cfg, client, base, rev, setClient, onSave, onRestore, on
     let w = v.clientWidth;
     const ro = new ResizeObserver(() => { if (A.st.view === cfg.views[0][0] && Math.abs(v.clientWidth - w) > 4) { w = v.clientWidth; force(); } });
     ro.observe(v); return () => ro.disconnect();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the engine object; the view list is fixed per atlas
   }, [A]);
 
   useEffect(() => { if (!menu) return; const f = (e: MouseEvent) => { if (!(e.target as Element).closest('#addmenu,#addbtn')) setMenu(false); }; document.addEventListener('click', f); return () => document.removeEventListener('click', f); }, [menu]);
@@ -245,6 +277,7 @@ export function Shell({ cfg, client, base, rev, setClient, onSave, onRestore, on
 
   // debounce the search box into the filter, as the original
   useEffect(() => { if (!A) return; const t = setTimeout(() => { if (A.st.q !== q) { A.st.q = q; force(); } }, 250); return () => clearTimeout(t); }, [q, A]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- mirrors the engine's search text when it changes elsewhere
   useEffect(() => { if (A && A.st.q !== q) setQ(A.st.q || ''); }, [A?.st.q]);
 
   if (!A || !ctx) return <div id={cfg.dom} className="atlas"><p className="mono-muted" style={{ padding: 16 }}>Drawing the atlas…</p></div>;
@@ -273,6 +306,9 @@ export function Shell({ cfg, client, base, rev, setClient, onSave, onRestore, on
   const onKey = (e: React.KeyboardEvent) => {
     const t = e.target as HTMLElement;
     if ((e.key === 'Enter' || e.key === ' ') && t.matches?.('[data-sel][tabindex]')) { e.preventDefault(); ctx.select(t.getAttribute('data-sel')); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && t.getAttribute?.('data-kbd') === '1') { e.preventDefault(); const b = t.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, hit = document.elementFromPoint(x, y);
+      // press where a pointer would: the handler may sit on a child, as a row's on its cells
+      (hit && t.contains(hit) ? hit : t).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y })); return; }
     if (e.key !== 'Escape') return;
     if (form) { close(); return; }
     if (menu) { setMenu(false); return; }

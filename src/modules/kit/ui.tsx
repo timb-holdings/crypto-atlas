@@ -179,7 +179,7 @@ export function SortTable({ k, cols, rows, rowAttrs, def }: { k: string; cols: C
         <th key={x[0]} className={'sort' + (x[2] ? ' ' + x[2] : '')} data-k={x[0]} tabIndex={print ? undefined : 0}
           aria-sort={s.k === x[0] ? (s.d > 0 ? 'ascending' : 'descending') : 'none'}
           onClick={() => sortBy(x[0])} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(x[0]); } }}>
-          {x[1]}{s.k === x[0] ? <> <span className="ar">{s.d > 0 ? '▲' : '▼'}</span></> : null}
+          {x[1] === '' ? <span className="sr">Action</span> : x[1]}{s.k === x[0] ? <> <span className="ar">{s.d > 0 ? '▲' : '▼'}</span></> : null}
         </th>))}</tr></thead>
       <tbody>
         {sorted.map((r, i) => {

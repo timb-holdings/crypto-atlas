@@ -55,7 +55,7 @@ export function formVals(form: HTMLElement): Record<string, unknown> {
 }
 
 /** an exported report may not run scripts, wherever it is opened */
-export const REPORT_CSP = '<meta http-equiv="Content-Security-Policy" content="script-src \'none\'">';
+export const REPORT_CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'none\'">'; // the same as app.go's reportCSP
 export function noScripts(html: string): string {
   // only our own tag counts as already guarded: client text that mentions a policy must not switch the guard off
   if (html.includes(REPORT_CSP)) return html;

@@ -2,6 +2,7 @@
 // original's line for line: four columns, groups by unit, category and class,
 // barycentric ordering, ports spread along each box, zone grid, legend, and the
 // fold rule that collapses groups of more than 12 once the map passes 150 boxes.
+import { FitText } from '../kit/FitText';
 import { Fragment, useRef, type ReactNode } from 'react';
 import { useAA, type Any } from './ui';
 
@@ -199,9 +200,9 @@ export function MapSVG({ hostW, hostH, layout }: { hostW: number; hostH: number;
         const gx2 = xs[c] - 12, n = g.members ? g.members.length : g.ids.length;
         return (
           <g className="grp" key={g.gk}>
-            <text x={xs[c]} y={g.y0 + 11} data-grp={g.gk} tabIndex={print ? undefined : 0} role="button" aria-expanded={!g.shut}
+            <FitText x={xs[c]} y={g.y0 + 11} w={cw[c]} data-grp={g.gk} tabIndex={print ? undefined : 0} role="button" aria-expanded={!g.shut}
               data-tip={A.esc((g.shut ? 'Expand ' : 'Collapse ') + g.label.toLowerCase())}
-              onClick={e => { e.stopPropagation(); toggle(g); }} onKeyDown={onKey(() => toggle(g))}>{(g.shut ? '▸ ' : '▾ ') + g.label + ' · ' + n}</text>
+              onClick={e => { e.stopPropagation(); toggle(g); }} onKeyDown={onKey(() => toggle(g))} text={(g.shut ? '▸ ' : '▾ ') + g.label} tail={' · ' + n} />
             <line x1={gx2} y1={g.y0 + 17} x2={gx2} y2={g.y1} /><line x1={gx2} y1={g.y0 + 17} x2={gx2 + 5} y2={g.y0 + 17} /><line x1={gx2} y1={g.y1} x2={gx2 + 5} y2={g.y1} />
           </g>);
       }))}
@@ -218,7 +219,7 @@ export function MapSVG({ hostW, hostH, layout }: { hostW: number; hostH: number;
               onClick={e => { e.stopPropagation(); toggle(g); }} onKeyDown={onKey(() => toggle(g))}>
               <rect className="nb" x={x} y={y} width={w} height={h} /><rect className="nb2" x={x + 3} y={y + 3} width={w} height={h} />
               {wt ? <rect className={'itb tb-' + wt} x={x + w - 3} y={y} width={3} height={h} /> : null}
-              <text className="nid" x={x + 10} y={y + 15}>{g.label}</text><text className="nname" x={x + 10} y={y + 29}>▸ {ms.length.toLocaleString('en-US')} items</text>
+              <FitText className="nid" x={x + 10} y={y + 15} w={w - 18} text={g.label} /><text className="nname" x={x + 10} y={y + 29}>▸ {ms.length.toLocaleString('en-US')} items</text>
               <text className="nsub" x={x + 10} y={y + 41}>{(sp ? sp + ' SPOF · ' : '') + (eo ? eo + ' out of support' : '')}</text>
             </g>);
         }
@@ -226,15 +227,16 @@ export function MapSVG({ hostW, hostH, layout }: { hostW: number; hostH: number;
         const fs = A.findingsFor(id), worst = fs.length ? fs[0].sev : null, lc = n.kind === 'asset' ? A.lifecycle(id).state : null;
         const free = n.kind !== 'app' && !G.parents[id].length;
         let mark = '', body: ReactNode;
+        const mw = () => mark ? mark.length * 6.4 + 12 : worst ? 22 : 0; // room the corner mark takes on the top line
         if (n.kind === 'app') {
           const k = A.TIER_ORDER.indexOf(o.criticality) >= 0 ? o.criticality : 'X';
           const Rs = A.resilience(id), sub = (o.users ? Number(o.users).toLocaleString('en-US') + ' users · ' : '') + 'RTO ' + A.hrsShort(Rs.req.rto) + ' / ' + A.hrsShort(Rs.rto);
           if (Rs.rtoGap || Rs.rpoGap) mark = 'GAP';
           body = <>
             <rect x={x} y={y} width={20} height={h} className={'tb-' + k} /><text className="tierL" x={x + 10} y={y + h / 2 + 4} textAnchor="middle">{k === 'X' ? '?' : k.slice(1)}</text>
-            <text className="nid" x={x + 27} y={y + 14}>{id + ' · ' + (o.hosting || '').toUpperCase() + (o.status !== 'Live' ? ' · ' + String(o.status).toUpperCase() : '')}</text>
-            <text className="nname" x={x + 27} y={y + 28}>{A.trunc(o.name, 30)}</text>
-            <text className="nsub" x={x + 27} y={y + 42}>{A.trunc(sub, 32)}</text>
+            <FitText className="nid" x={x + 27} y={y + 14} w={w - 35 - mw()} text={id + ' · ' + (o.hosting || '').toUpperCase() + (o.status !== 'Live' ? ' · ' + String(o.status).toUpperCase() : '')} />
+            <FitText className="nname" x={x + 27} y={y + 28} w={w - 35} text={o.name} />
+            <FitText className="nsub" x={x + 27} y={y + 42} w={w - 35} text={sub} />
           </>;
         } else {
           const it = A.inherited(id);
@@ -243,9 +245,9 @@ export function MapSVG({ hostW, hostH, layout }: { hostW: number; hostH: number;
           if (spofSet[id] === 's') mark = mark ? mark + ' · SPOF' : 'SPOF';
           body = <>
             {n.kind === 'svc' ? <SvcGlyph cat={o.category} x={x} y={y + 5} /> : <Glyph c={A.cls(o)} x={x} y={y + 5} />}
-            <text className="nid" x={x + 31} y={y + 14}>{id + (n.kind === 'svc' ? ' · ' + (A.roleOf(o) === 'Management' ? 'MGMT' : o.provider || '').toUpperCase() : o.site ? ' · ' + o.site : '') + (o.count > 1 ? ' · ×' + o.count : '')}</text>
-            <text className="nname" x={x + 31} y={y + 27}>{A.trunc(o.name, 25)}</text>
-            <text className="nsub" x={x + 31} y={y + 39}>{A.trunc(sub2, 30)}</text>
+            <FitText className="nid" x={x + 31} y={y + 14} w={w - 39 - mw()} text={id + (n.kind === 'svc' ? ' · ' + (A.roleOf(o) === 'Management' ? 'MGMT' : o.provider || '').toUpperCase() : o.site ? ' · ' + o.site : '') + (o.count > 1 ? ' · ×' + o.count : '')} />
+            <FitText className="nname" x={x + 31} y={y + 27} w={w - 39} text={o.name} />
+            <FitText className="nsub" x={x + 31} y={y + 39} w={w - 39} text={String(sub2 || '')} />
             {it ? <rect className={'itb tb-' + it} x={x + w - 3} y={y} width={3} height={h} /> : null}
           </>;
         }

@@ -728,6 +728,9 @@
 #crypto .ndg .nd-dev.stub .nscbar{fill:var(--muted)}
 #crypto .ndg .stn2.cdec{fill:var(--g3);font-weight:600}
 
+/* standard text is 10px: headings and marks the browser would shrink (h5, h6, sub, sup, small) stay at it */
+#crypto h5,#crypto h6,#crypto sub,#crypto sup,#crypto small{font-size:10px}
+
 /* The Crypto Atlas's own rules, after the atlas family stylesheet (net/net.css). Edit here, then run node scripts/scope-css.mjs crypto. */
 
 /* the original's status chips: critical, warning, healthy */
